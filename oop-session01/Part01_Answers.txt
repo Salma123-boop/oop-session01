@@ -1,0 +1,21 @@
+Part 01: Theoretical Questions
+
+Question 1:
+a) DeliveryAddress (Struct - Value Type):
+When a DeliveryAddress variable is copied into another variable, a complete independent copy of the actual data is created on the stack. Modifying the copy does not affect the original variable, as each variable holds its own separate data.
+
+b) Customer (Class - Reference Type):
+When a Customer variable is copied into another variable, only the memory reference (pointer) is copied, not the actual object on the heap. Both variables point to the exact same object in memory, so modifying the object through one variable will reflect in the other.
+
+--------------------------------------------------
+
+Question 2:
+a) Three Encapsulation Problems:
+1. No Data Validation: Any external code can assign invalid values (e.g., negative Weight, negative DeliveryFee, or empty/null Description).
+2. Lack of Access Control: All fields are public, meaning there is no way to make a field read-only or restrict modification to specific internal methods.
+3. Tight Coupling / Low Maintainability: If internal representation or business rules change later, every external place accessing these fields directly will break.
+
+b) How Private Fields & Public Properties Improve Design:
+1. Data Protection & Validation: Setters allow validating incoming data before modifying the private backing field (rejecting invalid inputs).
+2. Controlled Access: Allows defining read-only properties (getter only) or restricting setters (private set).
+3. Abstraction: Hides internal implementation details while exposing a clean, safe interface to the outside world.
